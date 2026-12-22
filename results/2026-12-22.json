@@ -26,7 +26,29 @@
         ],
         "characters": 2452,
         "readOnly": 4,
-        "tokens": 951
+        "tokens": 951,
+        "perTool": [
+          {
+            "name": "initial_context",
+            "characters": 251,
+            "tokens": 108
+          },
+          {
+            "name": "kb_search",
+            "characters": 757,
+            "tokens": 279
+          },
+          {
+            "name": "kb_read",
+            "characters": 647,
+            "tokens": 260
+          },
+          {
+            "name": "kb_read_source",
+            "characters": 792,
+            "tokens": 304
+          }
+        ]
       },
       "initialContext": {
         "tool": {
@@ -42,8 +64,26 @@
       },
       "trace": [
         {
-          "tool": "knowledge_base_search",
-          "error": "tool not served by this endpoint"
+          "tool": "kb_search",
+          "args": {
+            "query": "return refund window"
+          },
+          "isError": false,
+          "characters": 3259,
+          "tokens": 1213,
+          "sha256": "0a2095c01f60e7609fe715ecf25de9f5595982b6e69724035ad08f17018ae854"
+        },
+        {
+          "tool": "kb_read",
+          "args": {
+            "paths": [
+              "returns_and_exchanges"
+            ]
+          },
+          "isError": false,
+          "characters": 1210,
+          "tokens": 429,
+          "sha256": "39152b804ba9b35924c4a80d3f56d81c2600aa7b001aef3bea2888b0d3d08795"
         }
       ],
       "firstTurnTokens": 1572
@@ -64,7 +104,29 @@
         ],
         "characters": 2432,
         "readOnly": 4,
-        "tokens": 949
+        "tokens": 949,
+        "perTool": [
+          {
+            "name": "initial_context",
+            "characters": 251,
+            "tokens": 108
+          },
+          {
+            "name": "kb_search",
+            "characters": 737,
+            "tokens": 277
+          },
+          {
+            "name": "kb_read",
+            "characters": 647,
+            "tokens": 260
+          },
+          {
+            "name": "kb_read_source",
+            "characters": 792,
+            "tokens": 304
+          }
+        ]
       },
       "initialContext": {
         "tool": {
@@ -80,8 +142,27 @@
       },
       "trace": [
         {
-          "tool": "knowledge_base_search",
-          "error": "tool not served by this endpoint"
+          "tool": "kb_search",
+          "args": {
+            "query": "webhook filter projection"
+          },
+          "isError": false,
+          "characters": 11229,
+          "tokens": 4850,
+          "sha256": "45dd0712ed9c0d829deee56f206d64a42c2d8a5584902a49fba2730892f77981"
+        },
+        {
+          "tool": "kb_read",
+          "args": {
+            "paths": [
+              "groq_powered_webhooks/webhook_filters_with_groq",
+              "groq_powered_webhooks/webhook_projections_with_groq"
+            ]
+          },
+          "isError": false,
+          "characters": 4082,
+          "tokens": 1657,
+          "sha256": "728faa8bf65edac31b528cb8f1b2727929ae3232de0e57e1c9c279af07b3d371"
         }
       ],
       "firstTurnTokens": 2047
@@ -102,7 +183,29 @@
         ],
         "characters": 18002,
         "readOnly": 4,
-        "tokens": 7234
+        "tokens": 7234,
+        "perTool": [
+          {
+            "name": "initial_context",
+            "characters": 578,
+            "tokens": 212
+          },
+          {
+            "name": "groq_query",
+            "characters": 10798,
+            "tokens": 4404
+          },
+          {
+            "name": "schema_explorer",
+            "characters": 1214,
+            "tokens": 455
+          },
+          {
+            "name": "array_field_reader",
+            "characters": 5407,
+            "tokens": 2163
+          }
+        ]
       },
       "initialContext": {
         "tool": {
@@ -159,7 +262,44 @@
         ],
         "characters": 19924,
         "readOnly": 7,
-        "tokens": 7994
+        "tokens": 7994,
+        "perTool": [
+          {
+            "name": "initial_context",
+            "characters": 321,
+            "tokens": 131
+          },
+          {
+            "name": "groq_query",
+            "characters": 10798,
+            "tokens": 4404
+          },
+          {
+            "name": "schema_explorer",
+            "characters": 1214,
+            "tokens": 455
+          },
+          {
+            "name": "array_field_reader",
+            "characters": 5407,
+            "tokens": 2163
+          },
+          {
+            "name": "kb_search",
+            "characters": 737,
+            "tokens": 277
+          },
+          {
+            "name": "kb_read",
+            "characters": 647,
+            "tokens": 260
+          },
+          {
+            "name": "kb_read_source",
+            "characters": 792,
+            "tokens": 304
+          }
+        ]
       },
       "initialContext": {
         "tool": {
@@ -175,8 +315,27 @@
       },
       "trace": [
         {
-          "tool": "knowledge_base_search",
-          "error": "tool not served by this endpoint"
+          "tool": "kb_search",
+          "args": {
+            "query": "webhook filter projection"
+          },
+          "isError": false,
+          "characters": 11229,
+          "tokens": 4850,
+          "sha256": "45dd0712ed9c0d829deee56f206d64a42c2d8a5584902a49fba2730892f77981"
+        },
+        {
+          "tool": "kb_read",
+          "args": {
+            "paths": [
+              "groq_powered_webhooks/webhook_filters_with_groq",
+              "groq_powered_webhooks/webhook_projections_with_groq"
+            ]
+          },
+          "isError": false,
+          "characters": 4082,
+          "tokens": 1657,
+          "sha256": "728faa8bf65edac31b528cb8f1b2727929ae3232de0e57e1c9c279af07b3d371"
         },
         {
           "tool": "groq_query",

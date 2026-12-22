@@ -1,0 +1,21 @@
+# Returns and Exchanges (returns_and_exchanges)
+
+## Returns
+- Return anything bought from halden.example within 30 days of delivery, for any reason[1].
+- Opened items accepted with all parts, cables and quick-start guide; no damage beyond normal unboxing[2].
+- Start: order page on halden.example or in the app → `Return items`[3].
+- Prepaid return label emailed within a few minutes[4].
+- Returns free within the EU and UK[5].
+- Refund to original payment method within five working days of receiving the return[6].
+- Halden Care plans bought with the device are refunded with it[7].
+- Items from another retailer: return to that retailer under its policy[8].
+- Gift cards and downloadable add-ons can't be returned[9].
+
+## Exchanges
+- Different model or colour: return the original and place a new order; fastest[10].
+- New item same or less: contact support with both order numbers; shipping on the new order is refunded[11].
+- Faulty or damaged on arrival: free replacement[12].
+- Report within 14 days of delivery from the order page with a photo of the damage[13].
+- Replacement sent before the original is returned[13].
+
+Sources: [1,2,3,4,5,6,7,8,9] Returns and refunds; [10,11,12,13] Exchanging an item

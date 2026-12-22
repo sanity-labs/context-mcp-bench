@@ -1,0 +1,53 @@
+# Webhook filters with GROQ (groq_powered_webhooks/webhook_filters_with_groq)
+
+## Event types
+- `Create`: new document. `Update`: every change after creation. `Delete`: deletion, including unpublishing a published document. Combine any[1,2,3].
+- Draft and version events are off by default; enable separately. Versions require API version `v2025-02-19`. Enabling can create huge endpoint traffic[4,5].
+
+## Filter syntax
+- Put only conditions in the `Filter` field; omit `*[ ]`: `_type == "post"`[6].
+- Combine conditions with logical operators[7]:
+  - `_type in ["post", "article"] && featured == true`[8]
+  - `_type == "movie" && popularity > 15 && releaseDate > "2016-01-01"`
+  - `_type == "article" && "yolo" in tags`
+  - `_type == "post" && body[].children[].text match "alien"`
+  - `_type == "post" && author->name == "Sinjoro Ajnulo"`
+- The same syntax, including Delta-GROQ, works in Sanity Functions filters[9].
+
+## GROQ functions
+- Use `dateTime()`, `defined()`, `references()`[10]:
+  - `_type == "post" && dateTime(_createdAt) > dateTime("2016-01-01T00:00:00Z")`
+  - `_type == "book" && defined(author)`
+  - `_type == "book" && references("sinjoro-ajnulo")`
+- Namespaced: `pt::text()`, `sanity::projectId()`, `sanity::dataset()`[11]:
+  - `_type == "post" && pt::text(body) match "Sinjoro"`
+  - `sanity::projectId() == ""`
+  - `sanity::dataset() in ["test", "staging"]`
+
+## Delta-GROQ
+- `before()`: document before the change; `after()`: after. Dot notation checks fields: `before().title == after().title`[12,13,14].
+- `delta::changedAny(fields)`: true if any listed field changed. `delta::changedOnly(fields)`: true if only listed fields changed[15,16].
+- Multiple fields need double parentheses: `delta::changedAny((name, price, stock))`; `!delta::changedOnly(featured)`[17].
+- Examples: `_type == "product" && before().price > after().price`; `before().title match "DRAFT*" && !(after().title match "DRAFT*")`.
+- Projections on `before()`/`after()` do not work in filters: objects are not compared by value, so `==` always returns false and `!=` always returns true[18,19].
+
+Sources: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] GROQ-Powered Webhooks – Intro to Filters | Sanity Docs https://www.sanity.io/docs/developer-guides/filters-in-groq-powered-webhooks
+
+---
+
+# Webhook projections with GROQ (groq_powered_webhooks/webhook_projections_with_groq)
+
+## Projection basics
+- A projection builds the webhook JSON payload from the triggering document. Configure the filter separately; the projection is only the contents of `{ }` (see groq_powered_webhooks/configure_a_groq_powered_webhook)[1,2].
+- The full document returned by the filter is available, including original and updated values of every field; references can be joined multiple levels deep[3,4].
+- Use the ellipsis operator to retrieve all fields; reformat your data to fit the need of the service in question entirely with projections[5,6].
+- Concatenate strings: `"status": "The price of " + name + " was updated to " + string(price) + "!"`[7].
+- Arrays project normally; `...` retrieves all fields; `"imageUrls": images[].asset->url` returns an array of asset URLs[8,5].
+- No sub-queries: other documents are inaccessible unless referenced by the triggering document. `{ "relatedProducts": *[^.category._ref in categories] }` will not work[9,10,11].
+
+## Delta-GROQ and origin
+- `before()` and `after()` are Delta-GROQ functions returning the full pre-update and updated documents; both accept projections: `"beforeValues": before(){ name, price, description }`, `"afterValues": after(){ name, price, description }`[12,13,14,15].
+- Changed-price example: `"Price of " + name + " was changed from " + string(before().price) + " to " + string(after().price)`[7].
+- When receiving webhooks from multiple projects/datasets, include origin: `"projectId": sanity::projectId()`, `"dataset": sanity::dataset()`[16].
+
+Sources: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16] GROQ-Powered Webhooks – Intro to Projections | Sanity Docs https://www.sanity.io/docs/developer-guides/projections-in-groq-powered-webhooks

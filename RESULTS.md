@@ -17,15 +17,44 @@ Context7 (@upstash/context7-mcp@4.9.1): 1,829 tokens, against 1,829 published by
 
 Tool definitions load with every request in clients that send all tools up front. Initial context loads once, when the agent calls `initial_context` or when you inline it in the system prompt.
 
+## Where the tool definition tokens go
+
+Each tool counted on its own.
+
+| Setup | Tool | Tokens |
+| :- | :- | -: |
+| Small Knowledge Base | `initial_context` | 108 |
+| Small Knowledge Base | `kb_search` | 279 |
+| Small Knowledge Base | `kb_read` | 260 |
+| Small Knowledge Base | `kb_read_source` | 304 |
+| Large Knowledge Base | `initial_context` | 108 |
+| Large Knowledge Base | `kb_search` | 277 |
+| Large Knowledge Base | `kb_read` | 260 |
+| Large Knowledge Base | `kb_read_source` | 304 |
+| Dataset source | `initial_context` | 212 |
+| Dataset source | `groq_query` | 4,404 |
+| Dataset source | `schema_explorer` | 455 |
+| Dataset source | `array_field_reader` | 2,163 |
+| Dataset + large Knowledge Base | `initial_context` | 131 |
+| Dataset + large Knowledge Base | `groq_query` | 4,404 |
+| Dataset + large Knowledge Base | `schema_explorer` | 455 |
+| Dataset + large Knowledge Base | `array_field_reader` | 2,163 |
+| Dataset + large Knowledge Base | `kb_search` | 277 |
+| Dataset + large Knowledge Base | `kb_read` | 260 |
+| Dataset + large Knowledge Base | `kb_read_source` | 304 |
+
 ## One fixed task
 
 | Setup | Call | Result tokens |
 | :- | :- | -: |
-| Small Knowledge Base | `knowledge_base_search` | failed: tool not served by this endpoint |
-| Large Knowledge Base | `knowledge_base_search` | failed: tool not served by this endpoint |
+| Small Knowledge Base | `kb_search` | 1,213 |
+| Small Knowledge Base | `kb_read` | 429 |
+| Large Knowledge Base | `kb_search` | 4,850 |
+| Large Knowledge Base | `kb_read` | 1,657 |
 | Dataset source | `schema_explorer` | 3,943 |
 | Dataset source | `groq_query` | 829 |
-| Dataset + large Knowledge Base | `knowledge_base_search` | failed: tool not served by this endpoint |
+| Dataset + large Knowledge Base | `kb_search` | 4,850 |
+| Dataset + large Knowledge Base | `kb_read` | 1,657 |
 | Dataset + large Knowledge Base | `groq_query` | 829 |
 
 A fixed call sequence, not a model run. See `bench.config.json` for the calls.

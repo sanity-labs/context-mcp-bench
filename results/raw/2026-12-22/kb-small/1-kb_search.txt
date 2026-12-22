@@ -1,0 +1,49 @@
+## returns_and_exchanges: Returns and Exchanges › Returns
+- Return anything bought from halden.example within 30 days of delivery, for any reason[1].
+- Opened items accepted with all parts, cables and quick-start guide; no damage beyond normal unboxing[2].
+- Start: order page on halden.example or in the app → `Return items`[3].
+- Prepaid return label emailed within a few minutes[4].
+- Returns free within the EU and UK[5].
+- Refund to original payment method within five working days of receiving the return[6].
+- Halden Care plans bought with the device are refunded with it[7].
+- Items from another retailer: return to that retailer under its policy[8].
+- Gift cards and downloadable add-ons can't be returned[9].
+Sources: [1,2,3,4,5,6,7,8,9] Returns and refunds
+
+## returns_and_exchanges: Returns and Exchanges › Exchanges
+- Different model or colour: return the original and place a new order; fastest[10].
+- New item same or less: contact support with both order numbers; shipping on the new order is refunded[11].
+- Faulty or damaged on arrival: free replacement[12].
+- Report within 14 days of delivery from the order page with a photo of the damage[13].
+- Replacement sent before the original is returned[13].
+Sources: [10,11,12,13] Exchanging an item
+
+## everyday_device_features: Everyday Device Features › Pulse battery and end of life
+Halden Pulse has a sealed battery that lasts the life of the alarm: ten years[5]. Never change it[6].
+The alarm tells you, by voice and in the app, when it's six months from the end of its life[7].
+At expiry: chirps every 30 seconds and must be replaced[8].
+Free recycling: request a return label in the app[9].
+Halden Pulse has a ten-year warranty, so a battery that dies early is replaced free of charge[10].
+Sources: [5,6,7,8,9,10] Halden Pulse battery and end of life
+
+## warranty_and_halden_care: Warranty and Halden Care › Warranty terms
+- Two-year limited warranty on every Halden device from delivery date[1].
+- Halden Pulse alarms: ten-year warranty, matching sealed battery[2].
+- Covers faults in materials and manufacturing during normal use[3].
+- Excludes accidental damage (drops, liquid, cracked screens), damage from installing against the installation guide, normal wear, cosmetic scratches, and opened or modified devices[4].
+- Covered failure: repair, replace with same/equivalent model, or refund amount paid[5].
+- Replacement: covered for rest of original warranty or 90 days, whichever longer[6].
+- Consumer legal rights unaffected[7].
+Sources: [1,2,3,4,5,6,7] Halden warranty
+
+## warranty_and_halden_care: Warranty and Halden Care › Halden Care
+- Extends device warranty to five years[10].
+- Adds one accident per year, such as a drop or liquid damage[10].
+- €3 per device per month or €29 per device per year[11].
+- Add within 60 days of delivery: `Account > Devices` in the Halden app[12].
+- Accident claims: €25 service fee[13].
+- Not available for Halden Pulse (ten-year warranty)[14].
+- Cancel anytime; unused part of yearly plan refunded[15].
+Sources: [10,11,12,13,14,15] Extended protection with Halden Care
+
+Entries condense their sources. If a section covers the topic but not the detail you need, pass its marker to `kb_read_source`, e.g. `path#3`, rather than searching again.
