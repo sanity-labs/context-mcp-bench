@@ -58,6 +58,7 @@ For each setup in [`bench.config.json`](bench.config.json):
 | :- | :- | :- |
 | Small Knowledge Base | `context-playground-support` | Playground: Product support. 9 entries from 27 source chunks, fictional demo content |
 | Large Knowledge Base | `docs-mcp` | Docs KB. 1,819 entries from 29,162 source chunks, public Sanity documentation |
+| Small dataset + Knowledge Base | `docs-tests` | An internal test dataset with 2 schema types, plus a small Knowledge Base. Counts only, no raw payloads |
 | Dataset source | `footprint-dataset` | The sanity.io website dataset, 133 schema types |
 | Dataset + large Knowledge Base | `footprint-combined` | Both of the above |
 
@@ -66,7 +67,7 @@ None of the endpoints have custom instructions.
 ## Caveats
 
 - **Clients differ.** Claude Code's tool search defers tool definitions until the agent needs them. Many other clients send every tool with every request.
-- **Initial context depends on the content.** A Knowledge Base outline collapses to its top-level sections past a certain size, so it stays small. A dataset schema overview grows with the schema. If you write the agent loop yourself, you can [inline initial context](https://www.sanity.io/docs/context/inline-initial-context) in the system prompt instead of serving the tool.
+- **Initial context depends on the content.** A Knowledge Base outline collapses to its top-level sections past a certain size, so it stays small. A dataset schema overview grows with the schema. Dataset tool definitions mostly don't: `groq_query` carries a GROQ guide of about 3,600 tokens, plus about 800 more when semantic search is on. If you write the agent loop yourself, you can [inline initial context](https://www.sanity.io/docs/context/inline-initial-context) in the system prompt instead of serving the tool.
 - **Instructions add to it.** Endpoint instructions can add up to 10,000 characters to the initial context. These setups have none.
 - **Counts are for one tokenizer.** Other models count the same text differently. OpenRouter measured the same 46 GitHub tools at 19,436 tokens on Claude and 8,903 on GPT-6 Luna.
 - **One fixed task is not a benchmark** of answer quality or cost per answer.
