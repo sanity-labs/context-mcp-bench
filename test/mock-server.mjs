@@ -14,11 +14,8 @@ function build() {
   const server = new McpServer({ name: "mock-context", version: "0.0.0" });
   const text = (t) => ({ content: [{ type: "text", text: t }] });
   server.registerTool("initial_context", { description: "Call this first.", annotations: { readOnlyHint: true } }, async () => text(INITIAL));
-  server.registerTool(
-    "knowledge_base_search",
-    { description: "Search entries.", inputSchema: { knowledgeBase: z.string(), query: z.string(), return: z.enum(["paths", "entries"]).optional(), limit: z.number().optional() }, annotations: { readOnlyHint: true } },
-    async ({ query }) => text(`Results for ${query}: first_entry`),
-  );
+  server.registerTool("kb_search", { description: "Search entries.", inputSchema: { query: z.string() }, annotations: { readOnlyHint: true } }, async ({ query }) => text(`Results for ${query}: first_entry`));
+  server.registerTool("kb_read", { description: "Read entries.", inputSchema: { paths: z.array(z.string()) }, annotations: { readOnlyHint: true } }, async ({ paths }) => text(paths.map((p) => `# ${p}\nBody.`).join("\n")));
   server.registerTool("schema_explorer", { description: "Schema for a type.", inputSchema: { typeName: z.string() } }, async ({ typeName }) => text(`${typeName}: title<string>`));
   server.registerTool("groq_query", { description: "Run GROQ.", inputSchema: { query: z.string() } }, async () => text('[{"title":"A"}]'));
   return server;

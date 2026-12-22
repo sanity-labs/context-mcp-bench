@@ -38,7 +38,17 @@ for (const setup of setups) {
     // 1. Tool definitions
     const tools = await listAllTools(client);
     out.definitions = toolStats(tools, config.serverName);
-    out.definitions.tokens = counter ? await counter.tools(toModelTools(tools, config.serverName)) : null;
+    const modelTools = toModelTools(tools, config.serverName);
+    out.definitions.tokens = counter ? await counter.tools(modelTools) : null;
+    // Each tool on its own, to show where the tokens go. These don't add up exactly to the total.
+    out.definitions.perTool = [];
+    for (const t of modelTools) {
+      out.definitions.perTool.push({
+        name: t.name.split("__").pop(),
+        characters: JSON.stringify({ ...t, name: t.name.split("__").pop() }).length,
+        tokens: counter ? await counter.tools([t]) : null,
+      });
+    }
     console.log(`  definitions: ${out.definitions.tools} tools, ${out.definitions.characters} chars, ${out.definitions.tokens ?? "?"} tokens`);
 
     // 2. Initial context, both ways
@@ -108,4 +118,4 @@ const json = JSON.stringify(run, null, 2) + "\n";
 await writeFile(new URL(`../results/${date}.json`, import.meta.url), json);
 await writeFile(new URL("../results/latest.json", import.meta.url), json);
 console.log(`\nWrote results/${date}.json`);
-if (results.some((r) => r.error)) process.exit(1);
+if (results.some((r) => r.error || r.trace?.some((t) => t.error))) process.exit(1);

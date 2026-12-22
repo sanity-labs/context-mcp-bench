@@ -13,12 +13,17 @@
       "publishRaw": true,
       "trace": [
         {
-          "tool": "knowledge_base_search",
+          "tool": "kb_search",
           "args": {
-            "knowledgeBase": "kbpvGH1mpDhp",
-            "query": "return refund window",
-            "return": "entries",
-            "limit": 3
+            "query": "return refund window"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "args": {
+            "paths": [
+              "returns_and_exchanges"
+            ]
           }
         }
       ]
@@ -31,12 +36,18 @@
       "publishRaw": true,
       "trace": [
         {
-          "tool": "knowledge_base_search",
+          "tool": "kb_search",
           "args": {
-            "knowledgeBase": "kbPZt5pruK62",
-            "query": "GROQ webhook filter projection",
-            "return": "entries",
-            "limit": 3
+            "query": "webhook filter projection"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "args": {
+            "paths": [
+              "groq_powered_webhooks/webhook_filters_with_groq",
+              "groq_powered_webhooks/webhook_projections_with_groq"
+            ]
           }
         }
       ]
@@ -66,12 +77,18 @@
       "publishRaw": false,
       "trace": [
         {
-          "tool": "knowledge_base_search",
+          "tool": "kb_search",
           "args": {
-            "knowledgeBase": "kbPZt5pruK62",
-            "query": "GROQ webhook filter projection",
-            "return": "entries",
-            "limit": 3
+            "query": "webhook filter projection"
+          }
+        },
+        {
+          "tool": "kb_read",
+          "args": {
+            "paths": [
+              "groq_powered_webhooks/webhook_filters_with_groq",
+              "groq_powered_webhooks/webhook_projections_with_groq"
+            ]
           }
         },
         {
