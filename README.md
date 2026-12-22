@@ -7,7 +7,39 @@ This repo measures what [Sanity Context](https://www.sanity.io/context) loads in
 <!-- results:start -->
 Measured 2026-12-22 with Anthropic count_tokens (claude-opus-5-5). Calibration against Context7: 1,829 tokens, Corsair published 1,829 (**pass**).
 
-| Setup | Tool definitions | Initial context | Before the first question |
+### Compared with other MCP servers
+
+Tool definitions only, from smallest to largest. The other 15 servers are [Corsair's counts](https://corsair.dev/blog/best-mcp-servers) from 28 November 2026.
+
+- **A Knowledge Base endpoint loads 949 tokens** of tool definitions. 3 of the 15 servers load less, 12 load more.
+- **A dataset endpoint loads 7,234 tokens** of tool definitions. 9 of the 15 servers load less, 6 load more.
+
+| Server | Tools | Tokens | |
+| :- | -: | -: | :- |
+| Fetch | 1 | 507 | █ |
+| Sequential Thinking | 1 | 892 | █ |
+| Time | 3 | 941 | █ |
+| **Sanity Context, Knowledge Base** | **4** | **949** | █ |
+| Exa | 3 | 1,811 | ██ |
+| Context7 | 2 | 1,829 | ██ |
+| Memory | 9 | 2,857 | ███ |
+| Git | 14 | 2,862 | ███ |
+| Filesystem | 16 | 4,863 | ████ |
+| Playwright | 25 | 6,997 | ██████ |
+| **Sanity Context, dataset** | **4** | **7,234** | ██████ |
+| **Sanity Context, dataset + Knowledge Base** | **7** | **7,994** | ███████ |
+| Chrome DevTools | 33 | 12,324 | ███████████ |
+| Supabase | 37 | 12,809 | ███████████ |
+| Brave Search | 9 | 15,347 | ██████████████ |
+| GitHub | 46 | 19,426 | █████████████████ |
+| Firecrawl | 34 | 32,213 | █████████████████████████████ |
+| Notion | 24 | 33,442 | ██████████████████████████████ |
+
+These servers do different jobs, so this ranks how much context they use, not how good they are. Corsair didn't count what a server loads after connecting, so initial context is left out here and listed below.
+
+### Everything Sanity Context loads before the first question
+
+| Setup | Tool definitions | Initial context | Total |
 | :- | -: | -: | -: |
 | Small Knowledge Base | 951 | 621 | 1,572 |
 | Large Knowledge Base | 949 | 1,098 | 2,047 |
@@ -15,7 +47,7 @@ Measured 2026-12-22 with Anthropic count_tokens (claude-opus-5-5). Calibration a
 | Dataset source | 7,234 | 16,241 | 23,475 |
 | Dataset + large Knowledge Base | 7,994 | 17,252 | 25,246 |
 
-For comparison, Corsair counted tool definitions of 1,829 tokens for Context7, 19,426 for GitHub and 33,442 for Notion. Per-tool counts, tool results and the full comparison table are in [RESULTS.md](RESULTS.md).
+Per-tool counts and tool results are in [RESULTS.md](RESULTS.md).
 <!-- results:end -->
 
 Tool definitions load with every request in clients that send all tools up front. Initial context loads once, when the agent calls `initial_context` or when the client inlines it in the system prompt. The numbers above are generated on every run; don't edit them by hand.

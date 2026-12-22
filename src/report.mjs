@@ -8,6 +8,34 @@ const run = await read("results/latest.json");
 const cal = await read("results/calibration.json").catch(() => null);
 const n = (v) => (v === null || v === undefined ? "–" : v.toLocaleString("en-US"));
 
+// Our setups ranked among the reference servers, on tool definitions only.
+// The two Knowledge Base setups come out the same, so only the large one is listed.
+const ours = [
+  ["kb-large", "Sanity Context, Knowledge Base"],
+  ["dataset", "Sanity Context, dataset"],
+  ["combined", "Sanity Context, dataset + Knowledge Base"],
+].flatMap(([id, name]) => {
+  const d = run.setups.find((s) => s.id === id && !s.error)?.definitions;
+  return d?.tokens ? [{ id, name, tools: d.tools, tokens: d.tokens, ours: true }] : [];
+});
+const servers = config.reference.servers;
+const ranked = [...servers, ...ours].sort((a, b) => a.tokens - b.tokens);
+const max = Math.max(...ranked.map((r) => r.tokens));
+const bar = (tokens) => "█".repeat(Math.max(1, Math.round((tokens / max) * 30)));
+const bold = (r, v) => (r.ours ? `**${v}**` : v);
+const comparisonTable = [
+  "| Server | Tools | Tokens | |",
+  "| :- | -: | -: | :- |",
+  ...ranked.map((r) => `| ${bold(r, r.name)} | ${bold(r, r.tools)} | ${bold(r, n(r.tokens))} | ${bar(r.tokens)} |`),
+];
+const standing = ours
+  .filter((o) => o.id !== "combined")
+  .map((o) => {
+    const smaller = servers.filter((r) => r.tokens < o.tokens).length;
+    const what = o.id === "dataset" ? "dataset" : "Knowledge Base";
+    return `- **A ${what} endpoint loads ${n(o.tokens)} tokens** of tool definitions. ${smaller} of the ${servers.length} servers load less, ${servers.length - smaller} load more.`;
+  });
+
 const lines = [
   "# Results",
   "",
@@ -61,9 +89,7 @@ lines.push(
   "",
   `Tool definitions only, from [${config.reference.source}](${config.reference.url}).`,
   "",
-  "| Server | Tools | Tokens |",
-  "| :- | -: | -: |",
-  ...config.reference.servers.map((r) => `| ${r.name} | ${r.tools} | ${n(r.tokens)} |`),
+  ...comparisonTable,
   "",
 );
 
@@ -71,11 +97,22 @@ await writeFile(new URL("../RESULTS.md", import.meta.url), lines.join("\n"));
 console.log("Wrote RESULTS.md");
 
 // Headline numbers in the README, between the markers, so reviewers see them first.
-const ref = (name) => config.reference.servers.find((r) => r.name === name);
 const summary = [
   `Measured ${run.date} with ${run.counter ?? "no token counter"}.${cal ? ` Calibration against Context7: ${n(cal.tokens)} tokens, Corsair published ${n(cal.expectedTokens)} (**${cal.status}**).` : ""}`,
   "",
-  "| Setup | Tool definitions | Initial context | Before the first question |",
+  "### Compared with other MCP servers",
+  "",
+  `Tool definitions only, from smallest to largest. The other ${servers.length} servers are [Corsair's counts](${config.reference.url}) from 28 November 2026.`,
+  "",
+  ...standing,
+  "",
+  ...comparisonTable,
+  "",
+  "These servers do different jobs, so this ranks how much context they use, not how good they are. Corsair didn't count what a server loads after connecting, so initial context is left out here and listed below.",
+  "",
+  "### Everything Sanity Context loads before the first question",
+  "",
+  "| Setup | Tool definitions | Initial context | Total |",
   "| :- | -: | -: | -: |",
   ...run.setups.map((s) =>
     s.error
@@ -83,7 +120,7 @@ const summary = [
       : `| ${s.label} | ${n(s.definitions.tokens)} | ${n(s.initialContext.tool.tokens)} | ${n(s.firstTurnTokens)} |`,
   ),
   "",
-  `For comparison, Corsair counted tool definitions of ${n(ref("Context7").tokens)} tokens for Context7, ${n(ref("GitHub").tokens)} for GitHub and ${n(ref("Notion").tokens)} for Notion. Per-tool counts, tool results and the full comparison table are in [RESULTS.md](RESULTS.md).`,
+  "Per-tool counts and tool results are in [RESULTS.md](RESULTS.md).",
 ].join("\n");
 
 const readmeUrl = new URL("../README.md", import.meta.url);

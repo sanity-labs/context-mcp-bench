@@ -79,20 +79,23 @@ A fixed call sequence, not a model run. See `bench.config.json` for the calls.
 
 Tool definitions only, from [Corsair, tool definitions counted with count_tokens on claude-opus-5-5, 28 Nov 2026](https://corsair.dev/blog/best-mcp-servers).
 
-| Server | Tools | Tokens |
-| :- | -: | -: |
-| Fetch | 1 | 507 |
-| Sequential Thinking | 1 | 892 |
-| Time | 3 | 941 |
-| Exa | 3 | 1,811 |
-| Context7 | 2 | 1,829 |
-| Memory | 9 | 2,857 |
-| Git | 14 | 2,862 |
-| Filesystem | 16 | 4,863 |
-| Playwright | 25 | 6,997 |
-| Chrome DevTools | 33 | 12,324 |
-| Supabase | 37 | 12,809 |
-| Brave Search | 9 | 15,347 |
-| GitHub | 46 | 19,426 |
-| Firecrawl | 34 | 32,213 |
-| Notion | 24 | 33,442 |
+| Server | Tools | Tokens | |
+| :- | -: | -: | :- |
+| Fetch | 1 | 507 | █ |
+| Sequential Thinking | 1 | 892 | █ |
+| Time | 3 | 941 | █ |
+| **Sanity Context, Knowledge Base** | **4** | **949** | █ |
+| Exa | 3 | 1,811 | ██ |
+| Context7 | 2 | 1,829 | ██ |
+| Memory | 9 | 2,857 | ███ |
+| Git | 14 | 2,862 | ███ |
+| Filesystem | 16 | 4,863 | ████ |
+| Playwright | 25 | 6,997 | ██████ |
+| **Sanity Context, dataset** | **4** | **7,234** | ██████ |
+| **Sanity Context, dataset + Knowledge Base** | **7** | **7,994** | ███████ |
+| Chrome DevTools | 33 | 12,324 | ███████████ |
+| Supabase | 37 | 12,809 | ███████████ |
+| Brave Search | 9 | 15,347 | ██████████████ |
+| GitHub | 46 | 19,426 | █████████████████ |
+| Firecrawl | 34 | 32,213 | █████████████████████████████ |
+| Notion | 24 | 33,442 | ██████████████████████████████ |
