@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-22",
+  "model": "claude-opus-5-5",
+  "counter": "Anthropic count_tokens (claude-opus-5-5)",
+  "apiVersion": "v2026-12-10",
+  "method": "Tool definitions: input tokens with mcp__<server>__<tool> names, minus a one-line stub tool (Corsair's method). Text: input tokens of a user message with the text, minus the same message without it.",
+  "versions": {
+    "node": "v22.24.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@anthropic-ai/sdk": "1.24.0"
+  },
+  "setups": [
+    {
+      "id": "kb-small",
+      "label": "Small Knowledge Base",
+      "endpoint": "context-playground-support",
+      "sources": "Playground: Product support (kbpvGH1mpDhp). 9 entries from 27 source chunks. Fictional demo content.",
+      "serverInstructions": "# Context playground: Product support\n\nYou are Halden's customer support assistant. Answer from the knowledge base only, as Halden ('we'). Be brief and concrete: give the policy, number or steps the customer needs.\n\nThese tools search the Playground: Product support knowledge base: Answer questions from Halden customers about their smart home devices (Dial thermostat, Beam bulbs, Lens camera, Pulse alarm, Hub) before and after they buy.\n\nAnswer from the knowledge base, not from memory: its entries are written from the organization's own sources and can differ from public information. Start with `kb_search`: it returns matching entry sections, which usually answer the question. `kb_read` reads whole entries. `kb_read_source` returns the source text behind a citation marker like [3], for exact wording or details an entry leaves out. If two searches find nothing on the question, the knowledge base likely doesn't cover it: answer with what you found and say what's missing, rather than searching on.\n\nEntry paths in Playground: Product support; a path ending in `/` is a section to `kb_read`:\ncontacting_support\neveryday_device_features\nhalden_plus_subscription_and_camera_privacy\nproducts_and_pricing\nreturns_and_exchanges\nsetup_and_compatibility\nshipping_and_delivery\ntroubleshooting\nwarranty_and_halden_care",
+      "definitions": {
+        "tools": 4,
+        "names": [
+          "initial_context",
+          "kb_search",
+          "kb_read",
+          "kb_read_source"
+        ],
+        "characters": 2452,
+        "readOnly": 4,
+        "tokens": 951
+      },
+      "initialContext": {
+        "tool": {
+          "characters": 1815,
+          "tokens": 621,
+          "sha256": "9e14a8cad3c24a53899749fd9ab657aba47f8acd6600490d0e81761f3c3d26dc"
+        },
+        "http": {
+          "characters": 1815,
+          "tokens": 621,
+          "sha256": "9e14a8cad3c24a53899749fd9ab657aba47f8acd6600490d0e81761f3c3d26dc"
+        }
+      },
+      "trace": [
+        {
+          "tool": "knowledge_base_search",
+          "error": "tool not served by this endpoint"
+        }
+      ],
+      "firstTurnTokens": 1572
+    },
+    {
+      "id": "kb-large",
+      "label": "Large Knowledge Base",
+      "endpoint": "docs-mcp",
+      "sources": "Docs KB (kbPZt5pruK62). 1,819 entries from 29,162 source chunks. Public Sanity documentation.",
+      "serverInstructions": "# Docs MCP\n\nThese tools search the Docs KB knowledge base: Customer facing chatbots and internal tools that have up to date and accurate access to all of Sanity's documentation.\n\nAnswer from the knowledge base, not from memory: its entries are written from the organization's own sources and can differ from public information. Start with `kb_search`: it returns matching entry sections, which usually answer the question. `kb_read` reads whole entries. `kb_read_source` returns the source text behind a citation marker like [3], for exact wording or details an entry leaves out. If two searches find nothing on the question, the knowledge base likely doesn't cover it: answer with what you found and say what's missing, rather than searching on.\n\nEntry paths in Docs KB; a path ending in `/` is a section to `kb_read`:\naccess_control_and_security/  (76 entries)\nai_assist_agent_actions_and_content_agent/  (66 entries)\napp_sdk/  (55 entries)\ncanvas/  (22 entries)\ncomments_and_tasks/  (59 entries)\ncommerce_integrations/  (20 entries)\ncontent_lake_http_apis/  (65 entries)\ncontent_releases_and_document_versions/  (38 entries)\ndatasets_import_export_and_content_migration/  (30 entries)\ndocs_site_changelogs_and_community/  (43 entries)\nfrontend_framework_integrations/  (45 entries)\nfunctions_and_blueprints/  (86 entries)\ngetting_started_and_platform_overview/  (7 entries)\ngraphql_api/  (9 entries)\ngroq_powered_webhooks/  (15 entries)\ngroq_query_language/  (44 entries)\nimages_and_asset_delivery/  (22 entries)\njavascript_client/  (20 entries)\nlocalization_and_internationalization/  (10 entries)\nmedia_library/  (65 entries)\norganizations_plans_and_billing/  (22 entries)\nportable_text_and_block_content/  (22 entries)\nsanity_cli/  (45 entries)\nsanity_context_and_knowledge_bases/  (70 entries)\nsanity_dashboard/  (28 entries)\nsanity_mcp_server/  (76 entries)\nsanity_ui/  (7 entries)\nsanity_workflows/  (101 entries)\nschema_and_content_modeling/  (69 entries)\nstructure_builder_and_structure_tool/  (24 entries)\nstudio_customization_and_plugins/  (52 entries)\nstudio_editing_experience/  (12 entries)\nstudio_errors_and_troubleshooting/  (11 entries)\nstudio_release_notes/  (348 entries)\nstudio_setup_deployment_and_upgrades/  (56 entries)\nthird_party_integrations/  (10 entries)\ntypegen_and_typescript_types/  (23 entries)\nvisual_editing_and_presentation_tool/  (46 entries)",
+      "definitions": {
+        "tools": 4,
+        "names": [
+          "initial_context",
+          "kb_search",
+          "kb_read",
+          "kb_read_source"
+        ],
+        "characters": 2432,
+        "readOnly": 4,
+        "tokens": 949
+      },
+      "initialContext": {
+        "tool": {
+          "characters": 2779,
+          "tokens": 1098,
+          "sha256": "c8bd01fb20f59898dfa0a504e6072bcc8c5c672655c65e6548b891b445cb09a0"
+        },
+        "http": {
+          "characters": 2779,
+          "tokens": 1098,
+          "sha256": "c8bd01fb20f59898dfa0a504e6072bcc8c5c672655c65e6548b891b445cb09a0"
+        }
+      },
+      "trace": [
+        {
+          "tool": "knowledge_base_search",
+          "error": "tool not served by this endpoint"
+        }
+      ],
+      "firstTurnTokens": 2047
+    },
+    {
+      "id": "dataset",
+      "label": "Dataset source",
+      "endpoint": "footprint-dataset",
+      "sources": "The sanity.io website dataset (3do82whm.next). 133 schema types.",
+      "serverInstructions": "# Footprint bench: docs dataset\n\nThis MCP provides access to a Sanity dataset. If you haven't already been given the schema and usage instructions, **start by loading them** before making any queries.",
+      "definitions": {
+        "tools": 4,
+        "names": [
+          "initial_context",
+          "groq_query",
+          "schema_explorer",
+          "array_field_reader"
+        ],
+        "characters": 18002,
+        "readOnly": 4,
+        "tokens": 7234
+      },
+      "initialContext": {
+        "tool": {
+          "characters": 39368,
+          "tokens": 16241,
+          "sha256": "f3a4735aaf1812393b2328049954b9eea95ca7f96c01f7fa999217e778b89cfd"
+        },
+        "http": {
+          "characters": 39368,
+          "tokens": 16241,
+          "sha256": "f3a4735aaf1812393b2328049954b9eea95ca7f96c01f7fa999217e778b89cfd"
+        }
+      },
+      "trace": [
+        {
+          "tool": "schema_explorer",
+          "args": {
+            "type": "article"
+          },
+          "isError": false,
+          "characters": 10014,
+          "tokens": 3943,
+          "sha256": "e7893fd47a285a7f1c019ba707d8fe57305a9c5ee2bdad3ccfdbb0eeb75814ba"
+        },
+        {
+          "tool": "groq_query",
+          "args": {
+            "query": "*[_type == \"article\"] | order(_updatedAt desc) [0...10] { title, \"slug\": slug.current }"
+          },
+          "isError": false,
+          "characters": 1692,
+          "tokens": 829,
+          "sha256": "da6776ef110cc0690cca3b02e504cd5004709a6891cb242aaf6d0cc6af03b820"
+        }
+      ],
+      "firstTurnTokens": 23475
+    },
+    {
+      "id": "combined",
+      "label": "Dataset + large Knowledge Base",
+      "endpoint": "footprint-combined",
+      "sources": "The sanity.io website dataset (3do82whm.next) and Docs KB (kbPZt5pruK62).",
+      "serverInstructions": "# Footprint bench: docs dataset + Docs KB\n\nThese tools search the Docs KB knowledge base: Customer facing chatbots and internal tools that have up to date and accurate access to all of Sanity's documentation.\n\nAnswer from the knowledge base, not from memory: its entries are written from the organization's own sources and can differ from public information. Start with `kb_search`: it returns matching entry sections, which usually answer the question. `kb_read` reads whole entries. `kb_read_source` returns the source text behind a citation marker like [3], for exact wording or details an entry leaves out. If two searches find nothing on the question, the knowledge base likely doesn't cover it: answer with what you found and say what's missing, rather than searching on.\n\nThis context also serves a Sanity dataset: call `initial_context` before querying it with GROQ.\n\nEntry paths in Docs KB; a path ending in `/` is a section to `kb_read`:\naccess_control_and_security/  (76 entries)\nai_assist_agent_actions_and_content_agent/  (66 entries)\napp_sdk/  (55 entries)\ncanvas/  (22 entries)\ncomments_and_tasks/  (59 entries)\ncommerce_integrations/  (20 entries)\ncontent_lake_http_apis/  (65 entries)\ncontent_releases_and_document_versions/  (38 entries)\ndatasets_import_export_and_content_migration/  (30 entries)\ndocs_site_changelogs_and_community/  (43 entries)\nfrontend_framework_integrations/  (45 entries)\nfunctions_and_blueprints/  (86 entries)\ngetting_started_and_platform_overview/  (7 entries)\ngraphql_api/  (9 entries)\ngroq_powered_webhooks/  (15 entries)\ngroq_query_language/  (44 entries)\nimages_and_asset_delivery/  (22 entries)\njavascript_client/  (20 entries)\nlocalization_and_internationalization/  (10 entries)\nmedia_library/  (65 entries)\norganizations_plans_and_billing/  (22 entries)\nportable_text_and_block_content/  (22 entries)\nsanity_cli/  (45 entries)\nsanity_context_and_knowledge_bases/  (70 entries)\nsanity_dashboard/  (28 entries)\nsanity_mcp_server/  (76 entries)\nsanity_ui/  (7 entries)\nsanity_workflows/  (101 entries)\nschema_and_content_modeling/  (69 entries)\nstructure_builder_and_structure_tool/  (24 entries)\nstudio_customization_and_plugins/  (52 entries)\nstudio_editing_experience/  (12 entries)\nstudio_errors_and_troubleshooting/  (11 entries)\nstudio_release_notes/  (348 entries)\nstudio_setup_deployment_and_upgrades/  (56 entries)\nthird_party_integrations/  (10 entries)\ntypegen_and_typescript_types/  (23 entries)\nvisual_editing_and_presentation_tool/  (46 entries)",
+      "definitions": {
+        "tools": 7,
+        "names": [
+          "initial_context",
+          "groq_query",
+          "schema_explorer",
+          "array_field_reader",
+          "kb_search",
+          "kb_read",
+          "kb_read_source"
+        ],
+        "characters": 19924,
+        "readOnly": 7,
+        "tokens": 7994
+      },
+      "initialContext": {
+        "tool": {
+          "characters": 41903,
+          "tokens": 17252,
+          "sha256": "4c842cda86e048eb7d34e3094cee570d453c0e6560f1df6323bd6b2efaa1c13e"
+        },
+        "http": {
+          "characters": 41903,
+          "tokens": 17252,
+          "sha256": "4c842cda86e048eb7d34e3094cee570d453c0e6560f1df6323bd6b2efaa1c13e"
+        }
+      },
+      "trace": [
+        {
+          "tool": "knowledge_base_search",
+          "error": "tool not served by this endpoint"
+        },
+        {
+          "tool": "groq_query",
+          "args": {
+            "query": "*[_type == \"article\"] | order(_updatedAt desc) [0...10] { title, \"slug\": slug.current }"
+          },
+          "isError": false,
+          "characters": 1692,
+          "tokens": 829,
+          "sha256": "da6776ef110cc0690cca3b02e504cd5004709a6891cb242aaf6d0cc6af03b820"
+        }
+      ],
+      "firstTurnTokens": 25246
+    }
+  ]
+}

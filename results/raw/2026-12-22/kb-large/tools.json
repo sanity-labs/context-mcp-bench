@@ -1,0 +1,112 @@
+[
+  {
+    "name": "initial_context",
+    "description": "Returns this endpoint's instructions and a content outline. Call it if they aren't already in your context.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "kb_search",
+    "title": "Search the knowledge base",
+    "description": "Searches the Docs KB knowledge base and returns the best-matching sections of its entries, with their text. Start here for any question: the sections usually hold the answer, so answer from them directly.\n\nMarkers like [3] cite a source; the `Sources:` line under each section names it. Use `kb_read` only when you need a whole entry, and `kb_read_source` when you need a cited source's exact wording.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Keywords the answer would contain: names, options, error codes, terms. Exact matching, so include synonyms or variants."
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "anthropic/alwaysLoad": true
+    }
+  },
+  {
+    "name": "kb_read",
+    "title": "Read knowledge base entries",
+    "description": "Reads whole entries by path, such as `config/server` from a search result's heading or the outline. Pass every path you need in one call. Use it when a search section is cut short or you need the rest of an entry, not to re-read what search already returned.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "paths": {
+          "minItems": 1,
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "description": "Entry paths, like `config/server`. A path ending in `/` lists the entries under it; `/` lists the top level."
+        }
+      },
+      "required": [
+        "paths"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "kb_read_source",
+    "title": "Read cited sources",
+    "description": "Returns the original source text behind citation markers, with the quoted passage marked «like this». Entries summarize their sources, so use this when the answer needs something the entry leaves out or condenses: exact wording, every step, a full table, a code sample, or a limit or edge case. Don't use it to double-check what an entry already states. Pass every citation you need in one call.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "citations": {
+          "minItems": 1,
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "description": "Citations as `<entry path>#<marker number>`: marker [3] in entry `config/server` is `config/server#3`."
+        }
+      },
+      "required": [
+        "citations"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  }
+]
