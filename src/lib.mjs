@@ -69,20 +69,53 @@ export function toolStats(tools, serverName) {
 
 const STUB = { name: "stub", description: "x", input_schema: { type: "object", properties: {} } };
 
+// Two ways to count, same subtraction on top:
+// - ANTHROPIC_API_KEY: Anthropic's count_tokens endpoint (free, Corsair's exact method).
+// - OPENROUTER_API_KEY: a 1-token completion through OpenRouter, reading usage.prompt_tokens,
+//   which OpenRouter reports with the model's native tokenizer. Costs the input tokens.
+// If both are set, count_tokens wins. Calibration checks either against Corsair's number.
 export function tokenCounter() {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
-  const anthropic = new Anthropic();
-  const count = async ({ tools, text }) =>
-    (
-      await anthropic.messages.countTokens({
-        model: config.model,
-        messages: [{ role: "user", content: text ? `Hi\n\n${text}` : "Hi" }],
-        ...(tools ? { tools } : {}),
-      })
-    ).input_tokens;
+  const message = (text) => ({ role: "user", content: text ? `Hi\n\n${text}` : "Hi" });
+  let count, label;
+
+  if (process.env.ANTHROPIC_API_KEY) {
+    const anthropic = new Anthropic();
+    label = `Anthropic count_tokens (${config.model})`;
+    count = async ({ tools, text }) =>
+      (
+        await anthropic.messages.countTokens({
+          model: config.model,
+          messages: [message(text)],
+          ...(tools ? { tools } : {}),
+        })
+      ).input_tokens;
+  } else if (process.env.OPENROUTER_API_KEY) {
+    label = `OpenRouter usage.prompt_tokens (${config.openrouterModel}, Anthropic as provider)`;
+    count = async ({ tools, text }) => {
+      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: config.openrouterModel,
+          messages: [message(text)],
+          max_tokens: 1,
+          provider: { order: ["anthropic"], allow_fallbacks: false },
+          ...(tools
+            ? { tools: tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema } })) }
+            : {}),
+        }),
+      });
+      const body = await res.json();
+      if (!res.ok || !body.usage) throw new Error(`OpenRouter: HTTP ${res.status} ${JSON.stringify(body.error ?? body)}`);
+      return body.usage.prompt_tokens;
+    };
+  } else {
+    return null;
+  }
 
   let toolBaseline, textBaseline;
   return {
+    label,
     // Tokens added by a set of tool definitions: count with the tools minus count with a one-line stub.
     async tools(modelTools) {
       toolBaseline ??= await count({ tools: [STUB] });

@@ -15,7 +15,8 @@ For each setup in [`bench.config.json`](bench.config.json):
 ## Method
 
 - Tools come from `tools/list` through the official MCP TypeScript SDK, following `nextCursor`.
-- Tool definitions are counted with Anthropic's `count_tokens` on `claude-opus-5-5`, named `mcp__sanity-context__<tool>` the way Claude Code names them. Each figure is the count with the tools minus the count with a one-line stub tool. This is Corsair's method.
+- Tool definitions are counted on `claude-opus-5-5`, named `mcp__sanity-context__<tool>` the way Claude Code names them. Each figure is the count with the tools minus the count with a one-line stub tool. This is Corsair's method.
+- Counts come from Anthropic's `count_tokens` endpoint, or through OpenRouter: a 1-token request to `anthropic/claude-opus-5.5`, reading `usage.prompt_tokens`, which OpenRouter reports with the model's own tokenizer. Each run records which one it used.
 - Text (initial context, tool results) is counted as a user message with the text, minus the same message without it.
 - **Calibration:** every run first measures Context7 4.9.1 the same way. Corsair counted 1,829 tokens and 5,247 characters for it. If the run lands more than 10 tokens off, it fails, because the method no longer matches.
 
@@ -40,7 +41,12 @@ None of the endpoints have custom instructions.
 
 ## Run it
 
-You need an organization API token with Context Viewer access (Manage > API > Tokens, at the organization level) and an Anthropic API key. `count_tokens` is free.
+You need an organization API token with Context Viewer access (Manage > API > Tokens, at the organization level) and one of these:
+
+- an Anthropic API key, for the free `count_tokens` endpoint
+- an OpenRouter API key, which pays for the input tokens of each count: about 100,000 tokens a run, or roughly $0.40 at $4 per million
+
+If both are set, the Anthropic key wins.
 
 ```sh
 cp .env.example .env   # add both values
@@ -50,7 +56,7 @@ npm run all            # calibrate, measure, write RESULTS.md
 
 `npm run measure kb-small kb-large` measures only the setups you name.
 
-**In GitHub Actions:** add `SANITY_ORG_TOKEN` and `ANTHROPIC_API_KEY` as repository secrets, then run the **Measure** workflow. It also runs on the first of every month and commits the results.
+**In GitHub Actions:** add `SANITY_ORG_TOKEN` and either `OPENROUTER_API_KEY` or `ANTHROPIC_API_KEY` as repository secrets, then run the **Measure** workflow. It also runs on the first of every month and commits the results.
 
 **Without credentials:** `node test/mock-server.mjs` starts a stand-in server. Then run `CONTEXT_MCP_BASE_URL=http://localhost:4141/mcp SANITY_ORG_TOKEN=test npm run measure`.
 

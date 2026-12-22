@@ -19,12 +19,13 @@ const stats = toolStats(tools, cal.serverName);
 const counter = tokenCounter();
 const tokens = counter ? await counter.tools(toModelTools(tools, cal.serverName)) : null;
 const diff = tokens === null ? null : tokens - cal.expectedTokens;
-const status = tokens === null ? "skipped (no ANTHROPIC_API_KEY)" : Math.abs(diff) <= cal.tolerance ? "pass" : "fail";
+const status = tokens === null ? "skipped (no token counter key)" : Math.abs(diff) <= cal.tolerance ? "pass" : "fail";
 
 const result = {
   date: today(),
   server: `${cal.label} (${cal.args.at(-1)})`,
   model: config.model,
+  counter: counter?.label ?? null,
   ...stats,
   tokens,
   expectedTokens: cal.expectedTokens,
@@ -37,5 +38,5 @@ await mkdir(new URL("../results/", import.meta.url), { recursive: true });
 await writeFile(new URL("../results/calibration.json", import.meta.url), JSON.stringify(result, null, 2) + "\n");
 
 console.log(`Calibration against ${result.server}: ${stats.tools} tools, ${stats.characters} characters`);
-console.log(tokens === null ? "Token count skipped: set ANTHROPIC_API_KEY." : `${tokens} tokens, expected ${cal.expectedTokens} (${diff >= 0 ? "+" : ""}${diff}): ${status}`);
+console.log(tokens === null ? "Token count skipped: set ANTHROPIC_API_KEY or OPENROUTER_API_KEY." : `${tokens} tokens, expected ${cal.expectedTokens} (${diff >= 0 ? "+" : ""}${diff}): ${status}`);
 if (status === "fail") process.exit(1);

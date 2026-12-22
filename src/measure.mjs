@@ -16,7 +16,7 @@ if (!token) {
   process.exit(1);
 }
 const counter = tokenCounter();
-if (!counter) console.warn("ANTHROPIC_API_KEY not set: recording characters only, no token counts.");
+console.log(counter ? `Counting with ${counter.label}` : "No ANTHROPIC_API_KEY or OPENROUTER_API_KEY: recording characters only.");
 
 const date = today();
 const rawDir = new URL(`../results/raw/${date}/`, import.meta.url);
@@ -96,8 +96,9 @@ async function save(path, text) {
 const run = {
   date,
   model: config.model,
+  counter: counter?.label ?? null,
   apiVersion: config.apiVersion,
-  method: "Tool definitions: count_tokens with mcp__<server>__<tool> names, minus a one-line stub tool (Corsair's method). Text: count_tokens of a user message with the text, minus the same message without it.",
+  method: "Tool definitions: input tokens with mcp__<server>__<tool> names, minus a one-line stub tool (Corsair's method). Text: input tokens of a user message with the text, minus the same message without it.",
   versions: await sdkVersions(),
   setups: results,
 };
