@@ -15,7 +15,6 @@
       "label": "Small Knowledge Base",
       "endpoint": "context-playground-support",
       "sources": "Playground: Product support (kbpvGH1mpDhp). 9 entries from 27 source chunks. Fictional demo content.",
-      "serverInstructions": "# Context playground: Product support\n\nYou are Halden's customer support assistant. Answer from the knowledge base only, as Halden ('we'). Be brief and concrete: give the policy, number or steps the customer needs.\n\nThese tools search the Playground: Product support knowledge base: Answer questions from Halden customers about their smart home devices (Dial thermostat, Beam bulbs, Lens camera, Pulse alarm, Hub) before and after they buy.\n\nAnswer from the knowledge base, not from memory: its entries are written from the organization's own sources and can differ from public information. Start with `kb_search`: it returns matching entry sections, which usually answer the question. `kb_read` reads whole entries. `kb_read_source` returns the source text behind a citation marker like [3], for exact wording or details an entry leaves out. If two searches find nothing on the question, the knowledge base likely doesn't cover it: answer with what you found and say what's missing, rather than searching on.\n\nEntry paths in Playground: Product support; a path ending in `/` is a section to `kb_read`:\ncontacting_support\neveryday_device_features\nhalden_plus_subscription_and_camera_privacy\nproducts_and_pricing\nreturns_and_exchanges\nsetup_and_compatibility\nshipping_and_delivery\ntroubleshooting\nwarranty_and_halden_care",
       "definitions": {
         "tools": 4,
         "names": [
@@ -86,14 +85,14 @@
           "sha256": "39152b804ba9b35924c4a80d3f56d81c2600aa7b001aef3bea2888b0d3d08795"
         }
       ],
-      "firstTurnTokens": 1572
+      "firstTurnTokens": 1572,
+      "serverInstructionsCharacters": 1320
     },
     {
       "id": "kb-large",
       "label": "Large Knowledge Base",
       "endpoint": "docs-mcp",
       "sources": "Docs KB (kbPZt5pruK62). 1,819 entries from 29,162 source chunks. Public Sanity documentation.",
-      "serverInstructions": "# Docs MCP\n\nThese tools search the Docs KB knowledge base: Customer facing chatbots and internal tools that have up to date and accurate access to all of Sanity's documentation.\n\nAnswer from the knowledge base, not from memory: its entries are written from the organization's own sources and can differ from public information. Start with `kb_search`: it returns matching entry sections, which usually answer the question. `kb_read` reads whole entries. `kb_read_source` returns the source text behind a citation marker like [3], for exact wording or details an entry leaves out. If two searches find nothing on the question, the knowledge base likely doesn't cover it: answer with what you found and say what's missing, rather than searching on.\n\nEntry paths in Docs KB; a path ending in `/` is a section to `kb_read`:\naccess_control_and_security/  (76 entries)\nai_assist_agent_actions_and_content_agent/  (66 entries)\napp_sdk/  (55 entries)\ncanvas/  (22 entries)\ncomments_and_tasks/  (59 entries)\ncommerce_integrations/  (20 entries)\ncontent_lake_http_apis/  (65 entries)\ncontent_releases_and_document_versions/  (38 entries)\ndatasets_import_export_and_content_migration/  (30 entries)\ndocs_site_changelogs_and_community/  (43 entries)\nfrontend_framework_integrations/  (45 entries)\nfunctions_and_blueprints/  (86 entries)\ngetting_started_and_platform_overview/  (7 entries)\ngraphql_api/  (9 entries)\ngroq_powered_webhooks/  (15 entries)\ngroq_query_language/  (44 entries)\nimages_and_asset_delivery/  (22 entries)\njavascript_client/  (20 entries)\nlocalization_and_internationalization/  (10 entries)\nmedia_library/  (65 entries)\norganizations_plans_and_billing/  (22 entries)\nportable_text_and_block_content/  (22 entries)\nsanity_cli/  (45 entries)\nsanity_context_and_knowledge_bases/  (70 entries)\nsanity_dashboard/  (28 entries)\nsanity_mcp_server/  (76 entries)\nsanity_ui/  (7 entries)\nsanity_workflows/  (101 entries)\nschema_and_content_modeling/  (69 entries)\nstructure_builder_and_structure_tool/  (24 entries)\nstudio_customization_and_plugins/  (52 entries)\nstudio_editing_experience/  (12 entries)\nstudio_errors_and_troubleshooting/  (11 entries)\nstudio_release_notes/  (348 entries)\nstudio_setup_deployment_and_upgrades/  (56 entries)\nthird_party_integrations/  (10 entries)\ntypegen_and_typescript_types/  (23 entries)\nvisual_editing_and_presentation_tool/  (46 entries)",
       "definitions": {
         "tools": 4,
         "names": [
@@ -165,14 +164,14 @@
           "sha256": "728faa8bf65edac31b528cb8f1b2727929ae3232de0e57e1c9c279af07b3d371"
         }
       ],
-      "firstTurnTokens": 2047
+      "firstTurnTokens": 2047,
+      "serverInstructionsCharacters": 2380
     },
     {
       "id": "dataset-small",
       "label": "Small dataset + Knowledge Base",
       "endpoint": "docs-tests",
       "sources": "An internal docs test dataset (zcnsjjc6.production) with 2 schema types, plus a small Knowledge Base. Measured to see how dataset tools change with schema size.",
-      "serverInstructions": "# docs-tests\n\nThese tools search the docs-tests KB knowledge base: Live test fixture for Context GA docs checks (docs team). Answer questions about the Fjord shop's returns and shipping.\n\nAnswer from the knowledge base, not from memory: its entries are written from the organization's own sources and can differ from public information. Start with `kb_search`: it returns matching entry sections, which usually answer the question. `kb_read` reads whole entries. `kb_read_source` returns the source text behind a citation marker like [3], for exact wording or details an entry leaves out. If two searches find nothing on the question, the knowledge base likely doesn't cover it: answer with what you found and say what's missing, rather than searching on.\n\nThis context also serves a Sanity dataset: call `initial_context` before querying it with GROQ.\n\nEntry paths in docs-tests KB; a path ending in `/` is a section to `kb_read`:\norder_fulfillment_and_shipping\nreturns_and_after_purchase_support",
       "definitions": {
         "tools": 7,
         "names": [
@@ -238,14 +237,14 @@
         }
       },
       "trace": [],
-      "firstTurnTokens": 7827
+      "firstTurnTokens": 7827,
+      "serverInstructionsCharacters": 997
     },
     {
       "id": "dataset",
       "label": "Dataset source",
       "endpoint": "footprint-dataset",
       "sources": "The sanity.io website dataset (3do82whm.next). 133 schema types.",
-      "serverInstructions": "# Footprint bench: docs dataset\n\nThis MCP provides access to a Sanity dataset. If you haven't already been given the schema and usage instructions, **start by loading them** before making any queries.",
       "definitions": {
         "tools": 4,
         "names": [
@@ -314,14 +313,14 @@
           "sha256": "da6776ef110cc0690cca3b02e504cd5004709a6891cb242aaf6d0cc6af03b820"
         }
       ],
-      "firstTurnTokens": 23475
+      "firstTurnTokens": 23475,
+      "serverInstructionsCharacters": 200
     },
     {
       "id": "combined",
       "label": "Dataset + large Knowledge Base",
       "endpoint": "footprint-combined",
       "sources": "The sanity.io website dataset (3do82whm.next) and Docs KB (kbPZt5pruK62).",
-      "serverInstructions": "# Footprint bench: docs dataset + Docs KB\n\nThese tools search the Docs KB knowledge base: Customer facing chatbots and internal tools that have up to date and accurate access to all of Sanity's documentation.\n\nAnswer from the knowledge base, not from memory: its entries are written from the organization's own sources and can differ from public information. Start with `kb_search`: it returns matching entry sections, which usually answer the question. `kb_read` reads whole entries. `kb_read_source` returns the source text behind a citation marker like [3], for exact wording or details an entry leaves out. If two searches find nothing on the question, the knowledge base likely doesn't cover it: answer with what you found and say what's missing, rather than searching on.\n\nThis context also serves a Sanity dataset: call `initial_context` before querying it with GROQ.\n\nEntry paths in Docs KB; a path ending in `/` is a section to `kb_read`:\naccess_control_and_security/  (76 entries)\nai_assist_agent_actions_and_content_agent/  (66 entries)\napp_sdk/  (55 entries)\ncanvas/  (22 entries)\ncomments_and_tasks/  (59 entries)\ncommerce_integrations/  (20 entries)\ncontent_lake_http_apis/  (65 entries)\ncontent_releases_and_document_versions/  (38 entries)\ndatasets_import_export_and_content_migration/  (30 entries)\ndocs_site_changelogs_and_community/  (43 entries)\nfrontend_framework_integrations/  (45 entries)\nfunctions_and_blueprints/  (86 entries)\ngetting_started_and_platform_overview/  (7 entries)\ngraphql_api/  (9 entries)\ngroq_powered_webhooks/  (15 entries)\ngroq_query_language/  (44 entries)\nimages_and_asset_delivery/  (22 entries)\njavascript_client/  (20 entries)\nlocalization_and_internationalization/  (10 entries)\nmedia_library/  (65 entries)\norganizations_plans_and_billing/  (22 entries)\nportable_text_and_block_content/  (22 entries)\nsanity_cli/  (45 entries)\nsanity_context_and_knowledge_bases/  (70 entries)\nsanity_dashboard/  (28 entries)\nsanity_mcp_server/  (76 entries)\nsanity_ui/  (7 entries)\nsanity_workflows/  (101 entries)\nschema_and_content_modeling/  (69 entries)\nstructure_builder_and_structure_tool/  (24 entries)\nstudio_customization_and_plugins/  (52 entries)\nstudio_editing_experience/  (12 entries)\nstudio_errors_and_troubleshooting/  (11 entries)\nstudio_release_notes/  (348 entries)\nstudio_setup_deployment_and_upgrades/  (56 entries)\nthird_party_integrations/  (10 entries)\ntypegen_and_typescript_types/  (23 entries)\nvisual_editing_and_presentation_tool/  (46 entries)",
       "definitions": {
         "tools": 7,
         "names": [
@@ -421,7 +420,8 @@
           "sha256": "da6776ef110cc0690cca3b02e504cd5004709a6891cb242aaf6d0cc6af03b820"
         }
       ],
-      "firstTurnTokens": 25246
+      "firstTurnTokens": 25246,
+      "serverInstructionsCharacters": 2508
     }
   ]
 }

@@ -33,7 +33,8 @@ for (const setup of setups) {
   let client;
   try {
     client = await connectHttp(url, token);
-    out.serverInstructions = client.getInstructions() ?? null;
+    // The text names the Knowledge Base and its sections, so only its size is recorded.
+    out.serverInstructionsCharacters = client.getInstructions()?.length ?? 0;
 
     // 1. Tool definitions
     const tools = await listAllTools(client);
@@ -85,7 +86,7 @@ for (const setup of setups) {
       await save(`${setup.id}/tools.json`, JSON.stringify(tools, null, 2));
       await save(`${setup.id}/initial-context.md`, viaHttp);
     } else {
-      // Not committed: the workflow keeps it as a short-lived private artifact for debugging.
+      // Git-ignored and never uploaded: only there for local debugging.
       await savePrivate(`${setup.id}/tools.json`, JSON.stringify(tools, null, 2));
       await savePrivate(`${setup.id}/initial-context.md`, viaHttp);
     }
