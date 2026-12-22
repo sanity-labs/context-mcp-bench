@@ -1,0 +1,24 @@
+{
+  "name": "context-mcp-bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reproducible measurements of what Sanity Context MCP loads into an agent's context window",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "calibrate": "node --env-file-if-exists=.env src/calibrate.mjs",
+    "measure": "node --env-file-if-exists=.env src/measure.mjs",
+    "report": "node --env-file-if-exists=.env src/report.mjs",
+    "all": "npm run calibrate && npm run measure && npm run report"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "zod": "^4.6.7"
+  }
+}

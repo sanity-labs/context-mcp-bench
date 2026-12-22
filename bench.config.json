@@ -1,0 +1,83 @@
+{
+  "organizationId": "oSyH1iET5",
+  "apiVersion": "v2026-12-10",
+  "model": "claude-opus-5-5",
+  "serverName": "sanity-context",
+  "setups": [
+    {
+      "id": "kb-small",
+      "label": "Small Knowledge Base",
+      "endpoint": "context-playground-support",
+      "sources": "Playground: Product support (kbpvGH1mpDhp). 9 entries from 27 source chunks. Fictional demo content.",
+      "publishRaw": true,
+      "trace": [
+        {
+          "tool": "knowledge_base_search",
+          "args": { "knowledgeBase": "kbpvGH1mpDhp", "query": "return refund window", "return": "entries", "limit": 3 }
+        }
+      ]
+    },
+    {
+      "id": "kb-large",
+      "label": "Large Knowledge Base",
+      "endpoint": "docs-mcp",
+      "sources": "Docs KB (kbPZt5pruK62). 1,819 entries from 29,162 source chunks. Public Sanity documentation.",
+      "publishRaw": true,
+      "trace": [
+        {
+          "tool": "knowledge_base_search",
+          "args": { "knowledgeBase": "kbPZt5pruK62", "query": "GROQ webhook filter projection", "return": "entries", "limit": 3 }
+        }
+      ]
+    },
+    {
+      "id": "dataset",
+      "label": "Dataset source",
+      "endpoint": "footprint-dataset",
+      "sources": "The sanity.io website dataset (3do82whm.next). 133 schema types.",
+      "publishRaw": false,
+      "trace": [
+        { "tool": "schema_explorer", "value": "article" },
+        { "tool": "groq_query", "value": "*[_type == \"article\"] | order(_updatedAt desc) [0...10] { title, \"slug\": slug.current }" }
+      ]
+    },
+    {
+      "id": "combined",
+      "label": "Dataset + large Knowledge Base",
+      "endpoint": "footprint-combined",
+      "sources": "The sanity.io website dataset (3do82whm.next) and Docs KB (kbPZt5pruK62).",
+      "publishRaw": false,
+      "trace": [
+        {
+          "tool": "knowledge_base_search",
+          "args": { "knowledgeBase": "kbPZt5pruK62", "query": "GROQ webhook filter projection", "return": "entries", "limit": 3 }
+        },
+        { "tool": "groq_query", "value": "*[_type == \"article\"] | order(_updatedAt desc) [0...10] { title, \"slug\": slug.current }" }
+      ]
+    }
+  ],
+  "calibration": {
+    "label": "Context7",
+    "command": "npx",
+    "args": ["-y", "@upstash/context7-mcp@4.9.1"],
+    "serverName": "context7",
+    "expectedTokens": 1829,
+    "tolerance": 10,
+    "source": "Corsair, counted with count_tokens on claude-opus-5-5, 28 Nov 2026: https://corsair.dev/blog/best-mcp-servers"
+  },
+  "reference": {
+    "source": "Corsair, tool definitions counted with count_tokens on claude-opus-5-5, 28 Nov 2026",
+    "url": "https://corsair.dev/blog/best-mcp-servers",
+    "servers": [
+      { "name": "Fetch", "tools": 1, "tokens": 507 },
+      { "name": "Exa", "tools": 3, "tokens": 1811 },
+      { "name": "Context7", "tools": 2, "tokens": 1829 },
+      { "name": "Filesystem", "tools": 16, "tokens": 4863 },
+      { "name": "Playwright", "tools": 25, "tokens": 6997 },
+      { "name": "Supabase", "tools": 37, "tokens": 12809 },
+      { "name": "GitHub", "tools": 46, "tokens": 19426 },
+      { "name": "Firecrawl", "tools": 34, "tokens": 32213 },
+      { "name": "Notion", "tools": 24, "tokens": 33442 }
+    ]
+  }
+}

@@ -1,2 +1,63 @@
-# context-mcp-bench
-Reproducible measurements of what Sanity Context MCP loads into an agent's context window
+# Context MCP bench
+
+This repo measures what Sanity Context MCP loads into an agent's context window. It uses the method Corsair used for 15 popular MCP servers in [Best MCP servers in 2026](https://corsair.dev/blog/best-mcp-servers), so the numbers can sit next to theirs.
+
+The latest numbers are in [RESULTS.md](RESULTS.md).
+
+## What it measures
+
+For each setup in [`bench.config.json`](bench.config.json):
+
+1. **Tool definitions.** Every tool's name, description and input schema from `tools/list`. Clients that load all tools up front send these with every request.
+2. **Initial context.** What the `initial_context` tool returns, and what the `/initial-context` route returns for inlining into a system prompt: endpoint instructions, the Knowledge Base outline or the dataset schema overview.
+3. **Tool results for one fixed task.** The size of what a fixed sequence of calls returns. This is a call sequence, not a model run.
+
+## Method
+
+- Tools come from `tools/list` through the official MCP TypeScript SDK, following `nextCursor`.
+- Tool definitions are counted with Anthropic's `count_tokens` on `claude-opus-5-5`, named `mcp__sanity-context__<tool>` the way Claude Code names them. Each figure is the count with the tools minus the count with a one-line stub tool. This is Corsair's method.
+- Text (initial context, tool results) is counted as a user message with the text, minus the same message without it.
+- **Calibration:** every run first measures Context7 4.9.1 the same way. Corsair counted 1,829 tokens and 5,247 characters for it. If the run lands more than 10 tokens off, it fails, because the method no longer matches.
+
+## Setups
+
+| Setup | Endpoint | Sources |
+| :- | :- | :- |
+| Small Knowledge Base | `context-playground-support` | Playground: Product support. 9 entries from 27 source chunks, fictional demo content |
+| Large Knowledge Base | `docs-mcp` | Docs KB. 1,819 entries from 29,162 source chunks, public Sanity documentation |
+| Dataset source | `footprint-dataset` | The sanity.io website dataset, 133 schema types |
+| Dataset + large Knowledge Base | `footprint-combined` | Both of the above |
+
+None of the endpoints have custom instructions.
+
+## Caveats
+
+- **Clients differ.** Claude Code's tool search defers tool definitions until the agent needs them. Many other clients send every tool with every request.
+- **Initial context depends on the content.** A Knowledge Base outline collapses to its top-level sections past a certain size, so it stays small. A dataset schema overview grows with the schema.
+- **Instructions add to it.** Endpoint instructions can add up to 10,000 characters to the initial context. These setups have none.
+- **Counts are for one tokenizer.** Other models count the same text differently. OpenRouter measured the same 46 GitHub tools at 19,436 tokens on Claude and 8,903 on GPT-6 Luna.
+- **One fixed task is not a benchmark** of answer quality or cost per answer.
+
+## Run it
+
+You need an organization API token with Context Viewer access (Manage > API > Tokens, at the organization level) and an Anthropic API key. `count_tokens` is free.
+
+```sh
+cp .env.example .env   # add both values
+npm ci
+npm run all            # calibrate, measure, write RESULTS.md
+```
+
+`npm run measure kb-small kb-large` measures only the setups you name.
+
+**In GitHub Actions:** add `SANITY_ORG_TOKEN` and `ANTHROPIC_API_KEY` as repository secrets, then run the **Measure** workflow. It also runs on the first of every month and commits the results.
+
+**Without credentials:** `node test/mock-server.mjs` starts a stand-in server. Then run `CONTEXT_MCP_BASE_URL=http://localhost:4141/mcp SANITY_ORG_TOKEN=test npm run measure`.
+
+## Raw data
+
+Each run writes `results/<date>.json` and `results/latest.json`. For setups with public content, `results/raw/<date>/` holds the exact `tools/list` response, initial context and tool results. For the others, the JSON records a SHA-256 of each payload, so a later run can show whether anything changed.
+
+## Using the numbers
+
+Cite the date and the model with every number. Compare tool definitions with tool definitions: Corsair's table counts definitions only.
