@@ -82,11 +82,17 @@ Tool definitions only, from [Corsair, tool definitions counted with count_tokens
 | Server | Tools | Tokens |
 | :- | -: | -: |
 | Fetch | 1 | 507 |
+| Sequential Thinking | 1 | 892 |
+| Time | 3 | 941 |
 | Exa | 3 | 1,811 |
 | Context7 | 2 | 1,829 |
+| Memory | 9 | 2,857 |
+| Git | 14 | 2,862 |
 | Filesystem | 16 | 4,863 |
 | Playwright | 25 | 6,997 |
+| Chrome DevTools | 33 | 12,324 |
 | Supabase | 37 | 12,809 |
+| Brave Search | 9 | 15,347 |
 | GitHub | 46 | 19,426 |
 | Firecrawl | 34 | 32,213 |
 | Notion | 24 | 33,442 |
