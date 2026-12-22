@@ -44,8 +44,10 @@ These servers do different jobs, so this ranks how much context they use, not ho
 | Small Knowledge Base | 951 | 621 | 1,572 |
 | Large Knowledge Base | 949 | 1,098 | 2,047 |
 | Small dataset + Knowledge Base | 7,163 | 664 | 7,827 |
-| Dataset source | 7,234 | 16,241 | 23,475 |
-| Dataset + large Knowledge Base | 7,994 | 17,252 | 25,246 |
+| Large dataset | 7,234 | 16,241 | 23,475 |
+| Large dataset + large Knowledge Base | 7,994 | 17,252 | 25,246 |
+
+**The large dataset is a mature one.** It's the production dataset behind sanity.io, its docs and Sanity Learn, with content going back to 2017 and a schema that has grown to 133 types. The overview of that schema makes up nearly all of its 16,241 tokens of initial context, around 120 per type. The small test dataset has 2 types and loads 664, Knowledge Base outline included. We haven't measured what's typical, so don't read 23,475 as an average.
 
 Per-tool counts and tool results are in [RESULTS.md](RESULTS.md).
 <!-- results:end -->
@@ -91,8 +93,8 @@ For each setup in [`bench.config.json`](bench.config.json):
 | Small Knowledge Base | `context-playground-support` | Playground: Product support. 9 entries from 27 source chunks, fictional demo content |
 | Large Knowledge Base | `docs-mcp` | Docs KB. 1,819 entries from 29,162 source chunks, public Sanity documentation |
 | Small dataset + Knowledge Base | `docs-tests` | An internal test dataset with 2 schema types, plus a small Knowledge Base. Counts only, no raw payloads |
-| Dataset source | `footprint-dataset` | The sanity.io website dataset, 133 schema types |
-| Dataset + large Knowledge Base | `footprint-combined` | Both of the above |
+| Large dataset | `footprint-dataset` | The production dataset for sanity.io, its docs and Sanity Learn. Content going back to 2017, 133 schema types |
+| Large dataset + large Knowledge Base | `footprint-combined` | The large dataset and the large Knowledge Base |
 
 None of the endpoints have custom instructions.
 

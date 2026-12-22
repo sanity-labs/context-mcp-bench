@@ -13,8 +13,8 @@ Context7 (@upstash/context7-mcp@4.9.1): 1,829 tokens, against 1,829 published by
 | Small Knowledge Base | 4 | 951 | 621 | 1,572 |
 | Large Knowledge Base | 4 | 949 | 1,098 | 2,047 |
 | Small dataset + Knowledge Base | 7 | 7,163 | 664 | 7,827 |
-| Dataset source | 4 | 7,234 | 16,241 | 23,475 |
-| Dataset + large Knowledge Base | 7 | 7,994 | 17,252 | 25,246 |
+| Large dataset | 4 | 7,234 | 16,241 | 23,475 |
+| Large dataset + large Knowledge Base | 7 | 7,994 | 17,252 | 25,246 |
 
 Tool definitions load with every request in clients that send all tools up front. Initial context loads once, when the agent calls `initial_context` or when you inline it in the system prompt.
 
@@ -39,17 +39,17 @@ Each tool counted on its own.
 | Small dataset + Knowledge Base | `kb_search` | 279 |
 | Small dataset + Knowledge Base | `kb_read` | 260 |
 | Small dataset + Knowledge Base | `kb_read_source` | 304 |
-| Dataset source | `initial_context` | 212 |
-| Dataset source | `groq_query` | 4,404 |
-| Dataset source | `schema_explorer` | 455 |
-| Dataset source | `array_field_reader` | 2,163 |
-| Dataset + large Knowledge Base | `initial_context` | 131 |
-| Dataset + large Knowledge Base | `groq_query` | 4,404 |
-| Dataset + large Knowledge Base | `schema_explorer` | 455 |
-| Dataset + large Knowledge Base | `array_field_reader` | 2,163 |
-| Dataset + large Knowledge Base | `kb_search` | 277 |
-| Dataset + large Knowledge Base | `kb_read` | 260 |
-| Dataset + large Knowledge Base | `kb_read_source` | 304 |
+| Large dataset | `initial_context` | 212 |
+| Large dataset | `groq_query` | 4,404 |
+| Large dataset | `schema_explorer` | 455 |
+| Large dataset | `array_field_reader` | 2,163 |
+| Large dataset + large Knowledge Base | `initial_context` | 131 |
+| Large dataset + large Knowledge Base | `groq_query` | 4,404 |
+| Large dataset + large Knowledge Base | `schema_explorer` | 455 |
+| Large dataset + large Knowledge Base | `array_field_reader` | 2,163 |
+| Large dataset + large Knowledge Base | `kb_search` | 277 |
+| Large dataset + large Knowledge Base | `kb_read` | 260 |
+| Large dataset + large Knowledge Base | `kb_read_source` | 304 |
 
 ## One fixed task
 
@@ -59,11 +59,11 @@ Each tool counted on its own.
 | Small Knowledge Base | `kb_read` | 429 |
 | Large Knowledge Base | `kb_search` | 5,135 |
 | Large Knowledge Base | `kb_read` | 1,657 |
-| Dataset source | `schema_explorer` | 3,943 |
-| Dataset source | `groq_query` | 829 |
-| Dataset + large Knowledge Base | `kb_search` | 5,135 |
-| Dataset + large Knowledge Base | `kb_read` | 1,657 |
-| Dataset + large Knowledge Base | `groq_query` | 829 |
+| Large dataset | `schema_explorer` | 3,943 |
+| Large dataset | `groq_query` | 829 |
+| Large dataset + large Knowledge Base | `kb_search` | 5,135 |
+| Large dataset + large Knowledge Base | `kb_read` | 1,657 |
+| Large dataset + large Knowledge Base | `groq_query` | 829 |
 
 A fixed call sequence, not a model run. See `bench.config.json` for the calls.
 
@@ -72,8 +72,8 @@ A fixed call sequence, not a model run. See `bench.config.json` for the calls.
 - **Small Knowledge Base** (`context-playground-support`): Playground: Product support (kbpvGH1mpDhp). 9 entries from 27 source chunks. Fictional demo content.
 - **Large Knowledge Base** (`docs-mcp`): Docs KB (kbPZt5pruK62). 1,819 entries from 29,162 source chunks. Public Sanity documentation.
 - **Small dataset + Knowledge Base** (`docs-tests`): An internal docs test dataset (zcnsjjc6.production) with 2 schema types, plus a small Knowledge Base. Measured to see how dataset tools change with schema size.
-- **Dataset source** (`footprint-dataset`): The sanity.io website dataset (3do82whm.next). 133 schema types.
-- **Dataset + large Knowledge Base** (`footprint-combined`): The sanity.io website dataset (3do82whm.next) and Docs KB (kbPZt5pruK62).
+- **Large dataset** (`footprint-dataset`): The production dataset for sanity.io, its docs and Sanity Learn (3do82whm.next). Content going back to 2017, 133 schema types.
+- **Large dataset + large Knowledge Base** (`footprint-combined`): The sanity.io website dataset (3do82whm.next) and Docs KB (kbPZt5pruK62).
 
 ## For comparison
 

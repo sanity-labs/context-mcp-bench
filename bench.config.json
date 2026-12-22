@@ -62,9 +62,10 @@
     },
     {
       "id": "dataset",
-      "label": "Dataset source",
+      "label": "Large dataset",
       "endpoint": "footprint-dataset",
-      "sources": "The sanity.io website dataset (3do82whm.next). 133 schema types.",
+      "sources": "The production dataset for sanity.io, its docs and Sanity Learn (3do82whm.next). Content going back to 2017, 133 schema types.",
+      "schemaTypes": 133,
       "publishRaw": false,
       "trace": [
         {
@@ -79,7 +80,7 @@
     },
     {
       "id": "combined",
-      "label": "Dataset + large Knowledge Base",
+      "label": "Large dataset + large Knowledge Base",
       "endpoint": "footprint-combined",
       "sources": "The sanity.io website dataset (3do82whm.next) and Docs KB (kbPZt5pruK62).",
       "publishRaw": false,

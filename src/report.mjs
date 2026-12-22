@@ -5,6 +5,11 @@ import { config } from "./lib.mjs";
 
 const read = async (p) => JSON.parse(await readFile(new URL(`../${p}`, import.meta.url), "utf8"));
 const run = await read("results/latest.json");
+// Labels and descriptions come from the config, so wording can change without a new run.
+for (const s of run.setups) {
+  const c = config.setups.find((x) => x.id === s.id);
+  if (c) Object.assign(s, { label: c.label, sources: c.sources, schemaTypes: c.schemaTypes });
+}
 const cal = await read("results/calibration.json").catch(() => null);
 const n = (v) => (v === null || v === undefined ? "–" : v.toLocaleString("en-US"));
 
@@ -35,6 +40,17 @@ const standing = ours
     const what = o.id === "dataset" ? "dataset" : "Knowledge Base";
     return `- **A ${what} endpoint loads ${n(o.tokens)} tokens** of tool definitions. ${smaller} of the ${servers.length} servers load less, ${servers.length - smaller} load more.`;
   });
+
+const ok = (id) => run.setups.find((s) => s.id === id && !s.error);
+const large = ok("dataset");
+const small = ok("dataset-small");
+const datasetNote =
+  large?.initialContext?.tool?.tokens && small?.initialContext?.tool?.tokens
+    ? [
+        `**The large dataset is a mature one.** It's the production dataset behind sanity.io, its docs and Sanity Learn, with content going back to 2017 and a schema that has grown to ${large.schemaTypes} types. The overview of that schema makes up nearly all of its ${n(large.initialContext.tool.tokens)} tokens of initial context, around ${Math.round(large.initialContext.tool.tokens / large.schemaTypes / 10) * 10} per type. The small test dataset has 2 types and loads ${n(small.initialContext.tool.tokens)}, Knowledge Base outline included. We haven't measured what's typical, so don't read ${n(large.firstTurnTokens)} as an average.`,
+        "",
+      ]
+    : [];
 
 const lines = [
   "# Results",
@@ -120,6 +136,7 @@ const summary = [
       : `| ${s.label} | ${n(s.definitions.tokens)} | ${n(s.initialContext.tool.tokens)} | ${n(s.firstTurnTokens)} |`,
   ),
   "",
+  ...datasetNote,
   "Per-tool counts and tool results are in [RESULTS.md](RESULTS.md).",
 ].join("\n");
 
