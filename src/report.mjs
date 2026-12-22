@@ -69,3 +69,29 @@ lines.push(
 
 await writeFile(new URL("../RESULTS.md", import.meta.url), lines.join("\n"));
 console.log("Wrote RESULTS.md");
+
+// Headline numbers in the README, between the markers, so reviewers see them first.
+const ref = (name) => config.reference.servers.find((r) => r.name === name);
+const summary = [
+  `Measured ${run.date} with ${run.counter ?? "no token counter"}.${cal ? ` Calibration against Context7: ${n(cal.tokens)} tokens, Corsair published ${n(cal.expectedTokens)} (**${cal.status}**).` : ""}`,
+  "",
+  "| Setup | Tool definitions | Initial context | Before the first question |",
+  "| :- | -: | -: | -: |",
+  ...run.setups.map((s) =>
+    s.error
+      ? `| ${s.label} | – | – | failed |`
+      : `| ${s.label} | ${n(s.definitions.tokens)} | ${n(s.initialContext.tool.tokens)} | ${n(s.firstTurnTokens)} |`,
+  ),
+  "",
+  `For comparison, Corsair counted tool definitions of ${n(ref("Context7").tokens)} tokens for Context7, ${n(ref("GitHub").tokens)} for GitHub and ${n(ref("Notion").tokens)} for Notion. Per-tool counts, tool results and the full comparison table are in [RESULTS.md](RESULTS.md).`,
+].join("\n");
+
+const readmeUrl = new URL("../README.md", import.meta.url);
+const readme = await readFile(readmeUrl, "utf8");
+const start = "<!-- results:start -->";
+const end = "<!-- results:end -->";
+if (readme.includes(start) && readme.includes(end)) {
+  const updated = readme.replace(new RegExp(`${start}[\\s\\S]*?${end}`), `${start}\n${summary}\n${end}`);
+  await writeFile(readmeUrl, updated);
+  console.log("Updated README.md");
+}

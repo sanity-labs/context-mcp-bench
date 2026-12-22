@@ -2,7 +2,22 @@
 
 This repo measures what Sanity Context MCP loads into an agent's context window. It uses the method Corsair used for 15 popular MCP servers in [Best MCP servers in 2026](https://corsair.dev/blog/best-mcp-servers), so the numbers can sit next to theirs.
 
-The latest numbers are in [RESULTS.md](RESULTS.md).
+## Latest results
+
+<!-- results:start -->
+Measured 2026-12-22 with Anthropic count_tokens (claude-opus-5-5). Calibration against Context7: 1,829 tokens, Corsair published 1,829 (**pass**).
+
+| Setup | Tool definitions | Initial context | Before the first question |
+| :- | -: | -: | -: |
+| Small Knowledge Base | 951 | 621 | 1,572 |
+| Large Knowledge Base | 949 | 1,098 | 2,047 |
+| Dataset source | 7,234 | 16,241 | 23,475 |
+| Dataset + large Knowledge Base | 7,994 | 17,252 | 25,246 |
+
+For comparison, Corsair counted tool definitions of 1,829 tokens for Context7, 19,426 for GitHub and 33,442 for Notion. Per-tool counts, tool results and the full comparison table are in [RESULTS.md](RESULTS.md).
+<!-- results:end -->
+
+Tool definitions load with every request in clients that send all tools up front. Initial context loads once, when the agent calls `initial_context` or when the client inlines it in the system prompt. The numbers above are generated on every run; don't edit them by hand.
 
 ## What it measures
 
