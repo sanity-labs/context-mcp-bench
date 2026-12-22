@@ -53,6 +53,14 @@
       ]
     },
     {
+      "id": "dataset-small",
+      "label": "Small dataset + Knowledge Base",
+      "endpoint": "docs-tests",
+      "sources": "An internal docs test dataset (zcnsjjc6.production) with 2 schema types, plus a small Knowledge Base. Measured to see how dataset tools change with schema size.",
+      "publishRaw": false,
+      "trace": []
+    },
+    {
       "id": "dataset",
       "label": "Dataset source",
       "endpoint": "footprint-dataset",

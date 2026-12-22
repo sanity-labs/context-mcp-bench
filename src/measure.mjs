@@ -84,6 +84,10 @@ for (const setup of setups) {
     if (setup.publishRaw) {
       await save(`${setup.id}/tools.json`, JSON.stringify(tools, null, 2));
       await save(`${setup.id}/initial-context.md`, viaHttp);
+    } else {
+      // Not committed: the workflow keeps it as a short-lived private artifact for debugging.
+      await savePrivate(`${setup.id}/tools.json`, JSON.stringify(tools, null, 2));
+      await savePrivate(`${setup.id}/initial-context.md`, viaHttp);
     }
     out.firstTurnTokens = counter
       ? out.definitions.tokens + out.initialContext.tool.tokens
@@ -95,6 +99,12 @@ for (const setup of setups) {
     await client?.close().catch(() => {});
   }
   results.push(out);
+}
+
+async function savePrivate(path, text) {
+  const file = new URL(`../private-raw/${path}`, import.meta.url);
+  await mkdir(new URL(".", file), { recursive: true });
+  await writeFile(file, text);
 }
 
 async function save(path, text) {
