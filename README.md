@@ -1,6 +1,6 @@
 # Context MCP bench
 
-This repo measures what Sanity Context MCP loads into an agent's context window. It uses the method Corsair used for 15 popular MCP servers in [Best MCP servers in 2026](https://corsair.dev/blog/best-mcp-servers), so the numbers can sit next to theirs.
+This repo measures what [Sanity Context](https://www.sanity.io/context) loads into an agent's context window before the agent answers anything. It uses the method Corsair used for 15 popular MCP servers in [Best MCP servers in 2026](https://corsair.dev/blog/best-mcp-servers), so the numbers can sit next to theirs.
 
 ## Latest results
 
@@ -18,6 +18,22 @@ For comparison, Corsair counted tool definitions of 1,829 tokens for Context7, 1
 <!-- results:end -->
 
 Tool definitions load with every request in clients that send all tools up front. Initial context loads once, when the agent calls `initial_context` or when the client inlines it in the system prompt. The numbers above are generated on every run; don't edit them by hand.
+
+## What Sanity Context is
+
+[Sanity Context](https://www.sanity.io/context) gives your agents the facts from your own content over one hosted, read-only MCP endpoint. You bring the agent and the model.
+
+An endpoint serves Knowledge Bases, a Sanity dataset, or both. To build a Knowledge Base, Context reads your docs, website and files ahead of time and writes them up as topic entries that cite their sources. It flags contradictions between sources for a person to resolve. Agents start from an outline of the entries, then search and read them, so there's no vector database or ingestion pipeline to run. A dataset source gives agents your schema and live queries over structured content, such as products, prices and stock.
+
+Everything an endpoint loads before the first question takes up room in the context window, and in many clients it's sent with every request. This repo measures that cost.
+
+Learn more:
+
+- [sanity.io/context](https://www.sanity.io/context): the product overview
+- [Sanity Context docs](https://www.sanity.io/docs/context/introduction): how it works and how to connect an agent
+- [Knowledge Bases](https://www.sanity.io/docs/context/knowledge-bases): what a build produces and how agents use it
+- [Context MCP tools](https://www.sanity.io/docs/context/mcp-tools): every tool an endpoint serves, by source type
+- [Quick start](https://www.sanity.io/docs/context/quickstart): build a Knowledge Base, create an endpoint and connect an AI tool
 
 ## What it measures
 
@@ -49,7 +65,7 @@ None of the endpoints have custom instructions.
 ## Caveats
 
 - **Clients differ.** Claude Code's tool search defers tool definitions until the agent needs them. Many other clients send every tool with every request.
-- **Initial context depends on the content.** A Knowledge Base outline collapses to its top-level sections past a certain size, so it stays small. A dataset schema overview grows with the schema.
+- **Initial context depends on the content.** A Knowledge Base outline collapses to its top-level sections past a certain size, so it stays small. A dataset schema overview grows with the schema. If you write the agent loop yourself, you can [inline initial context](https://www.sanity.io/docs/context/inline-initial-context) in the system prompt instead of serving the tool.
 - **Instructions add to it.** Endpoint instructions can add up to 10,000 characters to the initial context. These setups have none.
 - **Counts are for one tokenizer.** Other models count the same text differently. OpenRouter measured the same 46 GitHub tools at 19,436 tokens on Claude and 8,903 on GPT-6 Luna.
 - **One fixed task is not a benchmark** of answer quality or cost per answer.
