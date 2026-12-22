@@ -115,4 +115,9 @@ Sources: [7] Embeddings index introduction (deprecated) | Sanity Docs https://ww
 - Shareable templates exist for both patterns; after importing, set the URL to your deployed app and the secret[40,41].
 Sources: [26,34,35,36,37,38,39,40,41] Revalidate Next.js pages with Sanity webhooks | Sanity Docs https://www.sanity.io/docs/nextjs/validating-sanity-webhooks-nextjs
 
+## functions_and_blueprints/create_functions_by_type_how_to_guides/create_a_media_library_asset_function: Create a Media Library asset function › Filter and projection
+- `filter` accepts only the GROQ filter contents inside square brackets, e.g. `cdnAccessPolicy == "private"`, not `*[cdnAccessPolicy == 'private']`; it limits which documents trigger[18,19,20].
+- `projection` on `event` shapes `event.data`; wrap in `{}` for an object, e.g. `'{_id, aspects, currentVersion, title, url}'`. It limits data passed in, not which fields trigger[21,22,23].
+Sources: [18,19,20,21,22,23] Create a Media Library Asset Function | Sanity Docs https://www.sanity.io/docs/functions/asset-function-quickstart
+
 Entries condense their sources. If a section covers the topic but not the detail you need, pass its marker to `kb_read_source`, e.g. `path#3`, rather than searching again.

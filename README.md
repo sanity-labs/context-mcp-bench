@@ -11,6 +11,7 @@ Measured 2026-12-22 with Anthropic count_tokens (claude-opus-5-5). Calibration a
 | :- | -: | -: | -: |
 | Small Knowledge Base | 951 | 621 | 1,572 |
 | Large Knowledge Base | 949 | 1,098 | 2,047 |
+| Small dataset + Knowledge Base | 7,163 | 664 | 7,827 |
 | Dataset source | 7,234 | 16,241 | 23,475 |
 | Dataset + large Knowledge Base | 7,994 | 17,252 | 25,246 |
 

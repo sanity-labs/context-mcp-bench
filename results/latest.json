@@ -147,9 +147,9 @@
             "query": "webhook filter projection"
           },
           "isError": false,
-          "characters": 11229,
-          "tokens": 4850,
-          "sha256": "45dd0712ed9c0d829deee56f206d64a42c2d8a5584902a49fba2730892f77981"
+          "characters": 11926,
+          "tokens": 5135,
+          "sha256": "cdc8bfc7e0407790598206b8600b104caef085b3776c9e919d6d6daef356a4a3"
         },
         {
           "tool": "kb_read",
@@ -166,6 +166,79 @@
         }
       ],
       "firstTurnTokens": 2047
+    },
+    {
+      "id": "dataset-small",
+      "label": "Small dataset + Knowledge Base",
+      "endpoint": "docs-tests",
+      "sources": "An internal docs test dataset (zcnsjjc6.production) with 2 schema types, plus a small Knowledge Base. Measured to see how dataset tools change with schema size.",
+      "serverInstructions": "# docs-tests\n\nThese tools search the docs-tests KB knowledge base: Live test fixture for Context GA docs checks (docs team). Answer questions about the Fjord shop's returns and shipping.\n\nAnswer from the knowledge base, not from memory: its entries are written from the organization's own sources and can differ from public information. Start with `kb_search`: it returns matching entry sections, which usually answer the question. `kb_read` reads whole entries. `kb_read_source` returns the source text behind a citation marker like [3], for exact wording or details an entry leaves out. If two searches find nothing on the question, the knowledge base likely doesn't cover it: answer with what you found and say what's missing, rather than searching on.\n\nThis context also serves a Sanity dataset: call `initial_context` before querying it with GROQ.\n\nEntry paths in docs-tests KB; a path ending in `/` is a section to `kb_read`:\norder_fulfillment_and_shipping\nreturns_and_after_purchase_support",
+      "definitions": {
+        "tools": 7,
+        "names": [
+          "initial_context",
+          "groq_query",
+          "schema_explorer",
+          "array_field_reader",
+          "kb_search",
+          "kb_read",
+          "kb_read_source"
+        ],
+        "characters": 18049,
+        "readOnly": 7,
+        "tokens": 7163,
+        "perTool": [
+          {
+            "name": "initial_context",
+            "characters": 321,
+            "tokens": 131
+          },
+          {
+            "name": "groq_query",
+            "characters": 8917,
+            "tokens": 3571
+          },
+          {
+            "name": "schema_explorer",
+            "characters": 1214,
+            "tokens": 455
+          },
+          {
+            "name": "array_field_reader",
+            "characters": 5407,
+            "tokens": 2163
+          },
+          {
+            "name": "kb_search",
+            "characters": 743,
+            "tokens": 279
+          },
+          {
+            "name": "kb_read",
+            "characters": 647,
+            "tokens": 260
+          },
+          {
+            "name": "kb_read_source",
+            "characters": 792,
+            "tokens": 304
+          }
+        ]
+      },
+      "initialContext": {
+        "tool": {
+          "characters": 1960,
+          "tokens": 664,
+          "sha256": "c1a4e80da21b1d0b646c345bdd05f420e90f27e2bac1602e0e81154094146e53"
+        },
+        "http": {
+          "characters": 1948,
+          "tokens": 662,
+          "sha256": "6c010f6207489bbfb02edd1a28f42887d0673b8d6e438c3dfc3345fbb557d33d"
+        }
+      },
+      "trace": [],
+      "firstTurnTokens": 7827
     },
     {
       "id": "dataset",
@@ -320,9 +393,9 @@
             "query": "webhook filter projection"
           },
           "isError": false,
-          "characters": 11229,
-          "tokens": 4850,
-          "sha256": "45dd0712ed9c0d829deee56f206d64a42c2d8a5584902a49fba2730892f77981"
+          "characters": 11926,
+          "tokens": 5135,
+          "sha256": "cdc8bfc7e0407790598206b8600b104caef085b3776c9e919d6d6daef356a4a3"
         },
         {
           "tool": "kb_read",
